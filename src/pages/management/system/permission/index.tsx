@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader } from "@/ui/card";
 import Table, { type ColumnsType } from "antd/es/table";
 import { isNil } from "ramda";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import type { Permission_Old } from "#/entity";
 import { BasicStatus, PermissionType } from "#/enum";
 import PermissionModal, { type PermissionModalProps } from "./permission-modal";
@@ -24,7 +23,6 @@ const defaultPermissionValue: Permission_Old = {
 };
 export default function PermissionPage() {
 	// const permissions = useUserPermission();
-	const { t } = useTranslation();
 
 	const [permissionModalProps, setPermissionModalProps] = useState<PermissionModalProps>({
 		formValue: { ...defaultPermissionValue },
@@ -42,7 +40,7 @@ export default function PermissionPage() {
 			title: "Name",
 			dataIndex: "name",
 			width: 300,
-			render: (_, record) => <div>{t(record.label)}</div>,
+			render: (_, record) => <div>{record.label}</div>,
 		},
 		{
 			title: "Type",
@@ -71,7 +69,11 @@ export default function PermissionPage() {
 			dataIndex: "status",
 			align: "center",
 			width: 120,
-			render: (status) => <Badge variant={status === BasicStatus.DISABLE ? "error" : "success"}>{status === BasicStatus.DISABLE ? "Disable" : "Enable"}</Badge>,
+			render: (status) => (
+				<Badge variant={status === BasicStatus.DISABLE ? "error" : "success"}>
+					{status === BasicStatus.DISABLE ? "Disable" : "Enable"}
+				</Badge>
+			),
 		},
 		{ title: "Order", dataIndex: "order", width: 60 },
 		{
@@ -124,7 +126,14 @@ export default function PermissionPage() {
 				</div>
 			</CardHeader>
 			<CardContent>
-				<Table rowKey="id" size="small" scroll={{ x: "max-content" }} pagination={false} columns={columns} dataSource={[]} />
+				<Table
+					rowKey="id"
+					size="small"
+					scroll={{ x: "max-content" }}
+					pagination={false}
+					columns={columns}
+					dataSource={[]}
+				/>
 			</CardContent>
 			<PermissionModal {...permissionModalProps} />
 		</Card>

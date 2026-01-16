@@ -11,13 +11,12 @@ import { cn } from "@/utils";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { LoginStateEnum, useLoginStateContext } from "./providers/login-provider";
 
 export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<"form">) {
-	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 	const [remember, setRemember] = useState(true);
 	const navigatge = useNavigate();
@@ -39,7 +38,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 		try {
 			await signIn(values);
 			navigatge(GLOBAL_CONFIG.defaultRoute, { replace: true });
-			toast.success(t("sys.login.loginSuccessTitle"), {
+			toast.success("登录成功", {
 				closeButton: true,
 			});
 		} finally {
@@ -52,17 +51,17 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 			<Form {...form} {...props}>
 				<form onSubmit={form.handleSubmit(handleFinish)} className="space-y-4">
 					<div className="flex flex-col items-center gap-2 text-center">
-						<h1 className="text-2xl font-bold">{t("sys.login.signInFormTitle")}</h1>
-						<p className="text-balance text-sm text-muted-foreground">{t("sys.login.signInFormDescription")}</p>
+						<h1 className="text-2xl font-bold">登录</h1>
+						<p className="text-balance text-sm text-muted-foreground">欢迎回来，请登录您的账号</p>
 					</div>
 
 					<FormField
 						control={form.control}
 						name="username"
-						rules={{ required: t("sys.login.accountPlaceholder") }}
+						rules={{ required: "请输入用户名" }}
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("sys.login.userName")}</FormLabel>
+								<FormLabel>用户名</FormLabel>
 								<FormControl>
 									<Input placeholder={DB_USER.map((user) => user.username).join("/")} {...field} />
 								</FormControl>
@@ -74,10 +73,10 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 					<FormField
 						control={form.control}
 						name="password"
-						rules={{ required: t("sys.login.passwordPlaceholder") }}
+						rules={{ required: "请输入密码" }}
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("sys.login.password")}</FormLabel>
+								<FormLabel>密码</FormLabel>
 								<FormControl>
 									<Input type="password" placeholder={DB_USER[0].password} {...field} suppressHydrationWarning />
 								</FormControl>
@@ -98,35 +97,35 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 								htmlFor="remember"
 								className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 							>
-								{t("sys.login.rememberMe")}
+								记住我
 							</label>
 						</div>
 						<Button variant="link" onClick={() => setLoginState(LoginStateEnum.RESET_PASSWORD)} size="sm">
-							{t("sys.login.forgetPassword")}
+							忘记密码
 						</Button>
 					</div>
 
 					{/* 登录按钮 */}
 					<Button type="submit" className="w-full">
 						{loading && <Loader2 className="animate-spin mr-2" />}
-						{t("sys.login.loginButton")}
+						登录
 					</Button>
 
 					{/* 手机登录/二维码登录 */}
 					<div className="grid gap-4 sm:grid-cols-2">
 						<Button variant="outline" className="w-full" onClick={() => setLoginState(LoginStateEnum.MOBILE)}>
 							<Icon icon="uil:mobile-android" size={20} />
-							{t("sys.login.mobileSignInFormTitle")}
+							手机登录
 						</Button>
 						<Button variant="outline" className="w-full" onClick={() => setLoginState(LoginStateEnum.QR_CODE)}>
 							<Icon icon="uil:qrcode-scan" size={20} />
-							{t("sys.login.qrSignInFormTitle")}
+							二维码登录
 						</Button>
 					</div>
 
 					{/* 其他登录方式 */}
 					<div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
-						<span className="relative z-10 bg-background px-2 text-muted-foreground">{t("sys.login.otherSignIn")}</span>
+						<span className="relative z-10 bg-background px-2 text-muted-foreground">其他登录方式</span>
 					</div>
 					<div className="flex cursor-pointer justify-around text-2xl">
 						<Button variant="ghost" size="icon">
@@ -142,9 +141,9 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 
 					{/* 注册 */}
 					<div className="text-center text-sm">
-						{t("sys.login.noAccount")}
+						没有账号？
 						<Button variant="link" className="px-1" onClick={() => setLoginState(LoginStateEnum.REGISTER)}>
-							{t("sys.login.signUpFormTitle")}
+							注册
 						</Button>
 					</div>
 				</form>

@@ -1,6 +1,5 @@
 import "./global.css";
 import "./theme/theme.css";
-import "./locales/i18n";
 import ReactDOM from "react-dom/client";
 import { Outlet, RouterProvider, createBrowserRouter } from "react-router";
 import App from "./App";

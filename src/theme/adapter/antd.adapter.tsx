@@ -1,4 +1,3 @@
-import useLocale from "@/locales/use-locale";
 import { StyleProvider } from "@ant-design/cssinjs";
 import type { ThemeConfig } from "antd";
 import { App, ConfigProvider, theme } from "antd";
@@ -11,7 +10,6 @@ import { useSettings } from "@/store/settingStore";
 import { removePx } from "@/utils/theme";
 
 export const AntdAdapter: UILibraryAdapter = ({ mode, children }) => {
-	const { language } = useLocale();
 	const { themeColorPresets, fontFamily, fontSize } = useSettings();
 	const algorithm = mode === ThemeMode.Light ? theme.defaultAlgorithm : theme.darkAlgorithm;
 
@@ -57,7 +55,6 @@ export const AntdAdapter: UILibraryAdapter = ({ mode, children }) => {
 
 	return (
 		<ConfigProvider
-			locale={language.antdLocal}
 			theme={{ algorithm, token, components }}
 			tag={{
 				style: {

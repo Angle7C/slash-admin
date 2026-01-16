@@ -142,10 +142,6 @@ export const frontendNavData: NavProps["data"] = [
 						path: "/components/scroll",
 					},
 					{
-						title: "sys.nav.i18n",
-						path: "/components/multi-language",
-					},
-					{
 						title: "sys.nav.upload",
 						path: "/components/upload",
 					},

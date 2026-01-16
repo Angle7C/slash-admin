@@ -1,5 +1,4 @@
 import { Icon } from "@/components/icon";
-import LocalePicker from "@/components/locale-picker";
 import { useSettings } from "@/store/settingStore";
 import { Button } from "@/ui/button";
 import { cn } from "@/utils";
@@ -34,7 +33,6 @@ export default function Header({ leftSlot }: HeaderProps) {
 
 			<div className="flex items-center gap-1">
 				<SearchBar />
-				<LocalePicker />
 				<Button
 					variant="ghost"
 					size="icon"

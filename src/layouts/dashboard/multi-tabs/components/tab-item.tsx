@@ -1,24 +1,22 @@
 import { Icon } from "@/components/icon";
 import { Dropdown, type MenuProps } from "antd";
-import { useTranslation } from "react-i18next";
 import { MultiTabOperation } from "#/enum";
 import { useTabLabelRender } from "../hooks/use-tab-label-render";
 import { useMultiTabsContext } from "../providers/multi-tabs-provider";
 import type { TabItemProps } from "../types";
 
 export function TabItem({ tab, style, onClose }: TabItemProps) {
-	const { t } = useTranslation();
 	const { tabs, refreshTab, closeTab, closeOthersTab, closeLeft, closeRight, closeAll } = useMultiTabsContext();
 
 	const renderTabLabel = useTabLabelRender();
 	const menuItems: MenuProps["items"] = [
 		{
-			label: t(`sys.tab.${MultiTabOperation.REFRESH}`),
+			label: "刷新",
 			key: MultiTabOperation.REFRESH,
 			icon: <Icon icon="mdi:reload" size={18} />,
 		},
 		{
-			label: t(`sys.tab.${MultiTabOperation.CLOSE}`),
+			label: "关闭",
 			key: MultiTabOperation.CLOSE,
 			icon: <Icon icon="material-symbols:close" size={18} />,
 			disabled: tabs.length === 1,
@@ -27,13 +25,13 @@ export function TabItem({ tab, style, onClose }: TabItemProps) {
 			type: "divider",
 		},
 		{
-			label: t(`sys.tab.${MultiTabOperation.CLOSELEFT}`),
+			label: "关闭左侧",
 			key: MultiTabOperation.CLOSELEFT,
 			icon: <Icon icon="material-symbols:tab-close-right-outline" size={18} className="rotate-180" />,
 			disabled: tabs.findIndex((t) => t.key === tab.key) === 0,
 		},
 		{
-			label: t(`sys.tab.${MultiTabOperation.CLOSERIGHT}`),
+			label: "关闭右侧",
 			key: MultiTabOperation.CLOSERIGHT,
 			icon: <Icon icon="material-symbols:tab-close-right-outline" size={18} />,
 			disabled: tabs.findIndex((t) => t.key === tab.key) === tabs.length - 1,
@@ -42,13 +40,13 @@ export function TabItem({ tab, style, onClose }: TabItemProps) {
 			type: "divider",
 		},
 		{
-			label: t(`sys.tab.${MultiTabOperation.CLOSEOTHERS}`),
+			label: "关闭其他",
 			key: MultiTabOperation.CLOSEOTHERS,
 			icon: <Icon icon="material-symbols:tab-close-outline" size={18} />,
 			disabled: tabs.length === 1,
 		},
 		{
-			label: t(`sys.tab.${MultiTabOperation.CLOSEALL}`),
+			label: "关闭所有",
 			key: MultiTabOperation.CLOSEALL,
 			icon: <Icon icon="mdi:collapse-all-outline" size={18} />,
 		},

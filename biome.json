@@ -24,7 +24,8 @@
 				"noExplicitAny": "off"
 			},
 			"a11y": {
-				"useKeyWithClickEvents": "off"
+				"useKeyWithClickEvents": "info",
+				"noStaticElementInteractions": "info"
 			}
 		}
 	},

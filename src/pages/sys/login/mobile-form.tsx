@@ -1,11 +1,11 @@
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { Button } from "@/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/ui/form";
 import { Input } from "@/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/ui/input-otp";
-import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+
 import { ReturnButton } from "./components/ReturnButton";
 import { LoginStateEnum, useLoginStateContext } from "./providers/login-provider";
 
@@ -38,9 +38,7 @@ interface MobileFormValues {
 }
 
 function MobileForm() {
-	const { t } = useTranslation();
 	const [countdown, setCountdown] = useState(0);
-	const [second, setSecond] = useState(0);
 	const { loginState, backToLogin } = useLoginStateContext();
 
 	const form = useForm<MobileFormValues>({
@@ -54,12 +52,10 @@ function MobileForm() {
 
 	const start = () => {
 		setCountdown(60);
-		setSecond(60);
 	};
 
 	const reset = () => {
 		setCountdown(0);
-		setSecond(60);
 	};
 
 	const onFinish = (values: MobileFormValues) => {
@@ -70,18 +66,18 @@ function MobileForm() {
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onFinish)} className="space-y-4">
 				<div className="flex flex-col items-center gap-2 text-center">
-					<h1 className="text-2xl font-bold">{t("sys.login.mobileSignInFormTitle")}</h1>
+					<h1 className="text-2xl font-bold">手机登录</h1>
 				</div>
 
 				<FormField
 					control={form.control}
 					name="phone"
-					rules={{ required: t("sys.login.mobilePlaceholder") }}
+					rules={{ required: "请输入手机号" }}
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>{t("sys.login.mobile")}</FormLabel>
+							<FormLabel>手机号</FormLabel>
 							<FormControl>
-								<Input placeholder={t("sys.login.mobile")} {...field} />
+								<Input placeholder="请输入手机号" {...field} />
 							</FormControl>
 							<FormMessage />
 						</FormItem>
@@ -91,25 +87,24 @@ function MobileForm() {
 				<FormField
 					control={form.control}
 					name="code"
-					rules={{ required: t("sys.login.smsPlaceholder") }}
+					rules={{ required: "请输入验证码" }}
 					render={({ field }) => (
 						<FormItem>
 							<FormLabel className="flex items-center justify-between">
-								<span className="text-sm">{t("sys.login.smsCode")}</span>
+								<span className="text-sm">验证码</span>
 								<span className="text-sm text-muted-foreground" onClick={start}>
 									{countdown === 0 ? (
-										<span>{t("sys.login.sendSmsButton")}</span>
+										<span>发送验证码</span>
 									) : (
 										<div className="flex items-center justify-center">
 											<Countdown
 												value={countdown}
 												onChange={(time) => {
 													setCountdown(time);
-													setSecond(time);
 												}}
 												onFinish={reset}
 											/>
-											<span className="ml-1">{t("sys.login.sendSmsText", { second })}</span>
+											<span className="ml-1">秒后重新发送</span>
 										</div>
 									)}
 								</span>
@@ -138,7 +133,7 @@ function MobileForm() {
 				/>
 
 				<Button type="submit" className="w-full">
-					{t("sys.login.loginButton")}
+					登录
 				</Button>
 
 				<ReturnButton
