@@ -1,5 +1,5 @@
-import { USER_LIST } from "@/_mock/assets";
 import { useMemo } from "react";
+import { USER_LIST } from "@/_mock/assets";
 import type { KeepAliveTab } from "../types";
 
 export function useTabLabelRender() {

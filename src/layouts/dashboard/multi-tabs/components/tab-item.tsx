@@ -1,6 +1,6 @@
-import { Icon } from "@/components/icon";
 import { Dropdown, type MenuProps } from "antd";
 import { MultiTabOperation } from "#/enum";
+import { Icon } from "@/components/icon";
 import { useTabLabelRender } from "../hooks/use-tab-label-render";
 import { useMultiTabsContext } from "../providers/multi-tabs-provider";
 import type { TabItemProps } from "../types";

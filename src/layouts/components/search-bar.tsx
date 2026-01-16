@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useBoolean } from "react-use";
 import { Icon } from "@/components/icon";
 import { useRouter } from "@/routes/hooks";
 import { Badge } from "@/ui/badge";
@@ -5,8 +7,6 @@ import { Button } from "@/ui/button";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandSeparator } from "@/ui/command";
 import { ScrollArea } from "@/ui/scroll-area";
 import { Text } from "@/ui/typography";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useBoolean } from "react-use";
 import { useFilteredNavData } from "../dashboard/nav";
 
 interface SearchItem {
@@ -25,7 +25,7 @@ const HighlightText = ({ text, query }: { text: string; query: string }) => {
 		<>
 			{parts.map((part, i) =>
 				part.toLowerCase() === query.toLowerCase() ? (
-					// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+					// biome-ignore lint/suspicious/noArrayIndexKey: 文本片段唯一且动态生成，使用index作为key是可接受的
 					<span key={i} className="text-primary">
 						{part}
 					</span>

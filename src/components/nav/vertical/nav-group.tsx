@@ -1,7 +1,7 @@
+import { useToggle } from "react-use";
 import { Icon } from "@/components/icon";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import { cn } from "@/utils";
-import { useToggle } from "react-use";
 import type { NavGroupProps } from "../types";
 import { NavList } from "./nav-list";
 
@@ -27,12 +27,20 @@ export function NavGroup({ name, items }: NavGroupProps) {
 function Group({ name, open, onClick }: { name?: string; open: boolean; onClick: (nextValue: boolean) => void }) {
 	return (
 		name && (
-			<div
+			<button
+				type="button"
 				className={cn(
-					"group w-full inline-flex items-center justify-start relative gap-2 cursor-pointer pt-4 pr-2 pb-2 pl-3 transition-all duration-300 ease-in-out",
+					"group w-full inline-flex items-center justify-start relative gap-2 cursor-pointer pt-4 pr-2 pb-2 pl-3 transition-all duration-300 ease-in-out text-left",
 					"hover:pl-4",
 				)}
 				onClick={() => onClick(!open)}
+				onKeyDown={(e) => {
+					if (e.key === "Enter" || e.key === " ") {
+						e.preventDefault();
+						onClick(!open);
+					}
+				}}
+				tabIndex={0}
 			>
 				<Icon
 					icon="eva:arrow-ios-forward-fill"
@@ -53,7 +61,7 @@ function Group({ name, open, onClick }: { name?: string; open: boolean; onClick:
 				>
 					{name}
 				</span>
-			</div>
+			</button>
 		)
 	);
 }

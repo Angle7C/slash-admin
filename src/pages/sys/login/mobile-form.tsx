@@ -92,7 +92,18 @@ function MobileForm() {
 						<FormItem>
 							<FormLabel className="flex items-center justify-between">
 								<span className="text-sm">验证码</span>
-								<span className="text-sm text-muted-foreground" onClick={start}>
+								<button
+									type="button"
+									className="text-sm text-muted-foreground bg-transparent border-none cursor-pointer p-0 m-0"
+									onClick={start}
+									onKeyDown={(e) => {
+										if (e.key === "Enter" || e.key === " ") {
+											e.preventDefault();
+											start();
+										}
+									}}
+									tabIndex={0}
+								>
 									{countdown === 0 ? (
 										<span>发送验证码</span>
 									) : (
@@ -107,7 +118,7 @@ function MobileForm() {
 											<span className="ml-1">秒后重新发送</span>
 										</div>
 									)}
-								</span>
+								</button>
 							</FormLabel>
 							<FormControl>
 								<InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS} {...field}>

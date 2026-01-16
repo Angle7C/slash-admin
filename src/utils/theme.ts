@@ -105,7 +105,7 @@ export const getThemeTokenVariants = (propertyPath: string) => {
 		if (obj && typeof obj === "object") {
 			return obj[key];
 		}
-		return;
+		return obj;
 	}, themeTokens);
 
 	return val ? Object.keys(val) : [];

@@ -1,10 +1,10 @@
+import { useState } from "react";
+import { createHighlighter } from "shiki/bundle/web";
 import { Icon } from "@/components/icon";
 import { useCopyToClipboard } from "@/hooks";
 import { useSettings } from "@/store/settingStore";
 import { Button } from "@/ui/button";
 import { cn } from "@/utils";
-import { useState } from "react";
-import { createHighlighter } from "shiki/bundle/web";
 import type { HighlightCodeProps } from ".";
 
 const highlighter = await createHighlighter({
@@ -18,14 +18,18 @@ export function HighlightCode({ code, options, className, withCopy = true }: Hig
 	const { themeMode } = useSettings();
 
 	return (
-		<div className={cn("w-full relative group", className)} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+		<fieldset
+			className={cn("w-full relative group", className)}
+			onMouseEnter={() => setHovered(true)}
+			onMouseLeave={() => setHovered(false)}
+		>
 			{withCopy && hovered && (
 				<Button variant="outline" size="icon" className="absolute top-2 right-2 bg-accent" onClick={() => copyFn(code)}>
 					<Icon icon="eva:copy-fill" size={24} />
 				</Button>
 			)}
 			<div
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: 用于高亮代码展示，是安全的
 				dangerouslySetInnerHTML={{
 					__html: highlighter.codeToHtml(code, {
 						lang: options?.lang || "typescript",
@@ -41,6 +45,6 @@ export function HighlightCode({ code, options, className, withCopy = true }: Hig
 					}),
 				}}
 			/>
-		</div>
+		</fieldset>
 	);
 }
