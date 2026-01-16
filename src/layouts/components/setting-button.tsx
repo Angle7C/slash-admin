@@ -20,7 +20,17 @@ import { cn } from "@/utils";
 
 export default function SettingButton() {
 	const settings = useSettings();
-	const { themeMode, themeColorPresets, themeLayout, themeStretch, breadCrumb, fontSize, fontFamily } = settings;
+	const {
+		themeMode,
+		themeColorPresets,
+		themeLayout,
+		themeStretch,
+		multiTab,
+		darkSidebar,
+		accordion,
+		fontSize,
+		fontFamily,
+	} = settings;
 	const { setSettings } = useSettingActions();
 
 	const updateSettings = (partialSettings: Partial<SettingsType>) => {
@@ -329,20 +339,16 @@ export default function SettingButton() {
 						<div className="flex flex-col gap-2">
 							<Text variant="subTitle1">页面</Text>
 							<div className="flex items-center justify-between">
-								<Text variant="subTitle2">面包屑</Text>
-								<Switch checked={breadCrumb} onCheckedChange={(checked) => updateSettings({ breadCrumb: checked })} />
-								{/* <div className="flex items-center justify-between text-sm text-text-disabled">
-									<div>多标签</div>
-									<Switch checked={multiTab} onCheckedChange={(checked) => updateSettings({ multiTab: checked })} />
-								</div> */}
-								{/* <div className="flex items-center justify-between text-sm text-text-disabled">
-									<div>深色侧边栏</div>
-									<Switch checked={darkSidebar} onCheckedChange={(checked) => updateSettings({ darkSidebar: checked })} />
-								</div> */}
-								{/* <div className="flex items-center justify-between text-sm text-text-disabled">
-									<div>手风琴菜单</div>
-									<Switch checked={accordion} onCheckedChange={(checked) => updateSettings({ accordion: checked })} />
-								</div> */}
+								<Text variant="subTitle2">多标签</Text>
+								<Switch checked={multiTab} onCheckedChange={(checked) => updateSettings({ multiTab: checked })} />
+							</div>
+							<div className="flex items-center justify-between">
+								<Text variant="subTitle2">深色侧边栏</Text>
+								<Switch checked={darkSidebar} onCheckedChange={(checked) => updateSettings({ darkSidebar: checked })} />
+							</div>
+							<div className="flex items-center justify-between">
+								<Text variant="subTitle2">手风琴菜单</Text>
+								<Switch checked={accordion} onCheckedChange={(checked) => updateSettings({ accordion: checked })} />
 							</div>
 						</div>
 					</div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Chart } from "@/components/chart/chart";
 import { useChart } from "@/components/chart/useChart";
 import Icon from "@/components/icon/icon";
+import { useTab } from "@/hooks/useTab";
 import { Button } from "@/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Progress } from "@/ui/progress";
@@ -235,6 +236,7 @@ function Trend({ value }: { value: number }) {
 
 export default function Analysis() {
 	const [timeType, setTimeType] = useState<"day" | "week" | "month">("day");
+	useTab("分析");
 	const webAnalytic = dashboardData.webAnalytic[timeType];
 	const visitor = dashboardData.visitor[timeType];
 	const conversionRate = dashboardData.conversionRate[timeType];

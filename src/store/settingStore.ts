@@ -8,7 +8,6 @@ export type SettingsType = {
 	themeMode: ThemeMode;
 	themeLayout: ThemeLayout;
 	themeStretch: boolean;
-	breadCrumb: boolean;
 	accordion: boolean;
 	multiTab: boolean;
 	darkSidebar: boolean;
@@ -33,9 +32,8 @@ const useSettingStore = create<SettingStore>()(
 				themeMode: ThemeMode.Light,
 				themeLayout: ThemeLayout.Vertical,
 				themeStretch: false,
-				breadCrumb: true,
 				accordion: false,
-				multiTab: false,
+				multiTab: true,
 				darkSidebar: false,
 				fontFamily: FontFamilyPreset.openSans,
 				fontSize: Number(typographyTokens.fontSize.sm),

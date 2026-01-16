@@ -1,4 +1,4 @@
-import axios, { type AxiosError, type AxiosRequestConfig, type AxiosResponse } from "axios";
+import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios";
 import { toast } from "sonner";
 import type { Result } from "#/api";
 import { ResultStatus } from "#/enum";
@@ -13,31 +13,26 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
 	(config) => {
-		config.headers.Authorization = "Bearer Token";
+		const token = userStore.getState().userToken.accessToken;
+		if (token) config.headers.Authorization = `Bearer ${token}`;
 		return config;
 	},
 	(error) => Promise.reject(error),
 );
 
-axiosInstance.interceptors.response.use(
-	(res: AxiosResponse<Result<any>>) => {
-		if (!res.data) throw new Error("API request failed");
-		const { status, data, message } = res.data;
-		if (status === ResultStatus.SUCCESS) {
-			return data;
-		}
-		throw new Error(message || "API request failed");
-	},
-	(error: AxiosError<Result>) => {
-		const { response, message } = error || {};
-		const errMsg = response?.data?.message || message || "API error";
-		toast.error(errMsg, { position: "top-center" });
-		if (response?.status === 401) {
-			userStore.getState().actions.clearUserInfoAndToken();
-		}
-		return Promise.reject(error);
-	},
-);
+axiosInstance.interceptors.response.use((res: AxiosResponse<Result<any>>) => {
+	if (!res.data) throw new Error("API request failed");
+	const { code, data, message } = res.data;
+	if (code === ResultStatus.SUCCESS) {
+		return data;
+	}
+	if (code === ResultStatus.AUTH_ERROR) {
+		userStore.getState().actions.clearUserInfoAndToken();
+		return Promise.reject(message || "请重新登录");
+	}
+	toast.error(message || "请求失败", { position: "top-center" });
+	return Promise.reject(message || "请求失败");
+});
 
 class APIClient {
 	get<T = unknown>(config: AxiosRequestConfig): Promise<T> {

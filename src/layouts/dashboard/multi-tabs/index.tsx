@@ -120,7 +120,8 @@ const StyledMultiTabs = styled.div`
   }
 
   .hide-scrollbar {
-    overflow: scroll;
+    overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
     will-change: transform;

@@ -6,6 +6,7 @@ import avatar4 from "@/assets/images/avatars/avatar-4.png";
 import avatar5 from "@/assets/images/avatars/avatar-5.png";
 import { Chart, useChart } from "@/components/chart";
 import Icon from "@/components/icon/icon";
+import { useTab } from "@/hooks/useTab";
 import { GLOBAL_CONFIG } from "@/global-config";
 import { Avatar, AvatarImage } from "@/ui/avatar";
 import { Button } from "@/ui/button";
@@ -95,6 +96,7 @@ const totalIncome = {
 
 export default function Workbench() {
 	const [activeTab, setActiveTab] = useState("All Transaction");
+	useTab("工作台");
 	const chartOptions = useChart({
 		xaxis: { categories: monthlyRevenue.categories },
 		chart: { toolbar: { show: false } },

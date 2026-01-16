@@ -4,9 +4,9 @@ export enum BasicStatus {
 }
 
 export enum ResultStatus {
-	SUCCESS = 0,
-	ERROR = -1,
-	TIMEOUT = 401,
+	SUCCESS = 200,
+	ERROR = 500,
+	AUTH_ERROR = 401,
 }
 
 export enum StorageEnum {

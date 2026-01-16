@@ -42,7 +42,6 @@ function PcHorizontalLayout() {
 			<Header leftSlot={<Logo />} />
 			{/* Sticky Nav */}
 			<NavHorizontalLayout data={navData} />
-
 			<Main />
 		</>
 	);
