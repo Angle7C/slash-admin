@@ -6,16 +6,16 @@ const { GROUP, MENU, CATALOGUE } = PermissionType;
 
 export const DB_MENU: Menu[] = [
 	// group
-	{ id: "group_dashboard", name: "sys.nav.dashboard", code: "dashboard", parentId: "", type: GROUP },
-	{ id: "group_pages", name: "sys.nav.pages", code: "pages", parentId: "", type: GROUP },
-	{ id: "group_ui", name: "sys.nav.ui", code: "ui", parentId: "", type: GROUP },
-	{ id: "group_others", name: "sys.nav.others", code: "others", parentId: "", type: GROUP },
+	{ id: "group_dashboard", name: "仪表盘", code: "dashboard", parentId: "", type: GROUP },
+	{ id: "group_pages", name: "页面", code: "pages", parentId: "", type: GROUP },
+	{ id: "group_ui", name: "UI", code: "ui", parentId: "", type: GROUP },
+	{ id: "group_others", name: "其他", code: "others", parentId: "", type: GROUP },
 
 	// group_dashboard
 	{
 		id: "workbench",
 		parentId: "group_dashboard",
-		name: "sys.nav.workbench",
+		name: "工作台",
 		code: "workbench",
 		icon: "local:ic-workbench",
 		type: MENU,
@@ -25,7 +25,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "analysis",
 		parentId: "group_dashboard",
-		name: "sys.nav.analysis",
+		name: "分析",
 		code: "analysis",
 		icon: "local:ic-analysis",
 		type: MENU,
@@ -38,7 +38,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management",
 		parentId: "group_pages",
-		name: "sys.nav.management",
+		name: "管理",
 		code: "management",
 		icon: "local:ic-management",
 		type: CATALOGUE,
@@ -47,7 +47,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_user",
 		parentId: "management",
-		name: "sys.nav.user.index",
+		name: "用户",
 		code: "management:user",
 		type: CATALOGUE,
 		path: "/management/user",
@@ -55,7 +55,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_user_profile",
 		parentId: "management_user",
-		name: "sys.nav.user.profile",
+		name: "个人资料",
 		code: "management:user:profile",
 		type: MENU,
 		path: "management/user/profile",
@@ -64,7 +64,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_user_account",
 		parentId: "management_user",
-		name: "sys.nav.user.account",
+		name: "账号",
 		code: "management:user:account",
 		type: MENU,
 		path: "management/user/account",
@@ -73,7 +73,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_system",
 		parentId: "management",
-		name: "sys.nav.system.index",
+		name: "系统",
 		code: "management:system",
 		type: CATALOGUE,
 		path: "management/system",
@@ -81,7 +81,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_system_user",
 		parentId: "management_system",
-		name: "sys.nav.system.user",
+		name: "用户管理",
 		code: "management:system:user",
 		type: MENU,
 		path: "/management/system/user",
@@ -90,7 +90,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_system_role",
 		parentId: "management_system",
-		name: "sys.nav.system.role",
+		name: "角色",
 		code: "management:system:role",
 		type: MENU,
 		path: "/management/system/role",
@@ -99,7 +99,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "management_system_permission",
 		parentId: "management_system",
-		name: "sys.nav.system.permission",
+		name: "权限",
 		code: "management:system:permission",
 		type: MENU,
 		path: "/management/system/permission",
@@ -109,7 +109,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel",
 		parentId: "group_pages",
-		name: "sys.nav.menulevel.index",
+		name: "菜单层级",
 		code: "menulevel",
 		icon: "local:ic-menulevel",
 		type: CATALOGUE,
@@ -118,7 +118,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1a",
 		parentId: "menulevel",
-		name: "sys.nav.menulevel.1a",
+		name: "菜单层级 1a",
 		code: "menulevel:1a",
 		type: MENU,
 		path: "/menu_level/1a",
@@ -127,7 +127,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1b",
 		parentId: "menulevel",
-		name: "sys.nav.menulevel.1b.index",
+		name: "菜单层级 1b",
 		code: "menulevel:1b",
 		type: CATALOGUE,
 		path: "/menu_level/1b",
@@ -136,7 +136,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1b_2a",
 		parentId: "menulevel_1b",
-		name: "sys.nav.menulevel.1b.2a",
+		name: "菜单层级 1b-2a",
 		code: "menulevel:1b:2a",
 		type: MENU,
 		path: "/menu_level/1b/2a",
@@ -145,7 +145,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1b_2b",
 		parentId: "menulevel_1b",
-		name: "sys.nav.menulevel.1b.2b.index",
+		name: "菜单层级 1b-2b",
 		code: "menulevel:1b:2b",
 		type: CATALOGUE,
 		path: "/menu_level/1b/2b",
@@ -153,7 +153,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1b_2b_3a",
 		parentId: "menulevel_1b_2b",
-		name: "sys.nav.menulevel.1b.2b.3a",
+		name: "菜单层级 1b-2b-3a",
 		code: "menulevel:1b:2b:3a",
 		type: MENU,
 		path: "/menu_level/1b/2b/3a",
@@ -162,7 +162,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "menulevel_1b_2b_3b",
 		parentId: "menulevel_1b_2b",
-		name: "sys.nav.menulevel.1b.2b.3b",
+		name: "菜单层级 1b-2b-3b",
 		code: "menulevel:1b:2b:3b",
 		type: MENU,
 		path: "/menu_level/1b/2b/3b",
@@ -172,7 +172,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "error",
 		parentId: "group_pages",
-		name: "sys.nav.error.index",
+		name: "错误页面",
 		code: "error",
 		icon: "bxs:error-alt",
 		type: CATALOGUE,
@@ -181,7 +181,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "error_403",
 		parentId: "error",
-		name: "sys.nav.error.403",
+		name: "403 禁止访问",
 		code: "error:403",
 		type: MENU,
 		path: "/error/403",
@@ -190,7 +190,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "error_404",
 		parentId: "error",
-		name: "sys.nav.error.404",
+		name: "404 页面不存在",
 		code: "error:404",
 		type: MENU,
 		path: "/error/404",
@@ -199,7 +199,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "error_500",
 		parentId: "error",
-		name: "sys.nav.error.500",
+		name: "500 服务器错误",
 		code: "error:500",
 		type: MENU,
 		path: "/error/500",
@@ -211,17 +211,17 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components",
 		parentId: "group_ui",
-		name: "sys.nav.components",
+		name: "组件",
 		code: "components",
 		icon: "solar:widget-5-bold-duotone",
 		type: CATALOGUE,
 		path: "/components",
-		caption: "sys.nav.custom_ui_components",
+		caption: "自定义 UI 组件",
 	},
 	{
 		id: "components_icon",
 		parentId: "components",
-		name: "sys.nav.icon",
+		name: "图标",
 		code: "components:icon",
 		type: MENU,
 		path: "/components/icon",
@@ -230,7 +230,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_animate",
 		parentId: "components",
-		name: "sys.nav.animate",
+		name: "动画",
 		code: "components:animate",
 		type: MENU,
 		path: "/components/animate",
@@ -239,7 +239,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_scroll",
 		parentId: "components",
-		name: "sys.nav.scroll",
+		name: "滚动",
 		code: "components:scroll",
 		type: MENU,
 		path: "/components/scroll",
@@ -248,7 +248,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_i18n",
 		parentId: "components",
-		name: "sys.nav.i18n",
+		name: "多语言",
 		code: "components:i18n",
 		type: MENU,
 		path: "/components/multi-language",
@@ -257,7 +257,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_upload",
 		parentId: "components",
-		name: "sys.nav.upload",
+		name: "上传",
 		code: "components:upload",
 		type: MENU,
 		path: "/components/upload",
@@ -266,7 +266,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_chart",
 		parentId: "components",
-		name: "sys.nav.chart",
+		name: "图表",
 		code: "components:chart",
 		type: MENU,
 		path: "/components/chart",
@@ -275,7 +275,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "components_toast",
 		parentId: "components",
-		name: "sys.nav.toast",
+		name: "提示",
 		code: "components:toast",
 		type: MENU,
 		path: "/components/toast",
@@ -285,7 +285,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "functions",
 		parentId: "group_ui",
-		name: "sys.nav.functions",
+		name: "功能",
 		code: "functions",
 		icon: "solar:plain-2-bold-duotone",
 		type: CATALOGUE,
@@ -294,7 +294,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "functions_clipboard",
 		parentId: "functions",
-		name: "sys.nav.clipboard",
+		name: "剪贴板",
 		code: "functions:clipboard",
 		type: MENU,
 		path: "/functions/clipboard",
@@ -303,7 +303,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "functions_tokenExpired",
 		parentId: "functions",
-		name: "sys.nav.token_expired",
+		name: "令牌过期",
 		code: "functions:token_expired",
 		type: MENU,
 		path: "/functions/token_expired",
@@ -314,7 +314,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "permission",
 		parentId: "group_others",
-		name: "sys.nav.permission",
+		name: "权限",
 		code: "permission",
 		icon: "mingcute:safe-lock-fill",
 		type: MENU,
@@ -324,7 +324,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "permission_page_test",
 		parentId: "group_others",
-		name: "sys.nav.permission.page_test",
+		name: "权限页面测试",
 		code: "permission:page_test",
 		icon: "mingcute:safe-lock-fill",
 		type: MENU,
@@ -336,7 +336,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "calendar",
 		parentId: "group_others",
-		name: "sys.nav.calendar",
+		name: "日历",
 		code: "calendar",
 		icon: "solar:calendar-bold-duotone",
 		type: MENU,
@@ -347,7 +347,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "kanban",
 		parentId: "group_others",
-		name: "sys.nav.kanban",
+		name: "看板",
 		code: "kanban",
 		icon: "solar:clipboard-bold-duotone",
 		type: MENU,
@@ -357,7 +357,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "disabled",
 		parentId: "group_others",
-		name: "sys.nav.disabled",
+		name: "禁用项",
 		code: "disabled",
 		icon: "local:ic-disabled",
 		type: MENU,
@@ -368,7 +368,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "label",
 		parentId: "group_others",
-		name: "sys.nav.label",
+		name: "标签",
 		code: "label",
 		icon: "local:ic-label",
 		type: MENU,
@@ -378,7 +378,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "link",
 		parentId: "group_others",
-		name: "sys.nav.link",
+		name: "链接",
 		code: "link",
 		icon: "local:ic-external",
 		type: CATALOGUE,
@@ -387,7 +387,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "link_external",
 		parentId: "link",
-		name: "sys.nav.external_link",
+		name: "外部链接",
 		code: "link:external_link",
 		type: MENU,
 		path: "/link/external_link",
@@ -397,7 +397,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "link_iframe",
 		parentId: "link",
-		name: "sys.nav.iframe",
+		name: "iframe",
 		code: "link:iframe",
 		type: MENU,
 		path: "/link/iframe",
@@ -407,7 +407,7 @@ export const DB_MENU: Menu[] = [
 	{
 		id: "blank",
 		parentId: "group_others",
-		name: "sys.nav.blank",
+		name: "空白页",
 		code: "blank",
 		icon: "local:ic-blank",
 		type: MENU,

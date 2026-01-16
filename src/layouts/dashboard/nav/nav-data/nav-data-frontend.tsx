@@ -4,57 +4,57 @@ import { Badge } from "@/ui/badge";
 
 export const frontendNavData: NavProps["data"] = [
 	{
-		name: "sys.nav.dashboard",
+		name: "仪表盘",
 		items: [
 			{
-				title: "sys.nav.workbench",
+				title: "工作台",
 				path: "/workbench",
 				icon: <Icon icon="local:ic-workbench" size="24" />,
 			},
 			{
-				title: "sys.nav.analysis",
+				title: "分析",
 				path: "/analysis",
 				icon: <Icon icon="local:ic-analysis" size="24" />,
 			},
 		],
 	},
 	{
-		name: "sys.nav.pages",
+		name: "页面",
 		items: [
 			// management
 			{
-				title: "sys.nav.management",
+				title: "管理",
 				path: "/management",
 				icon: <Icon icon="local:ic-management" size="24" />,
 				children: [
 					{
-						title: "sys.nav.user.index",
+						title: "用户",
 						path: "/management/user",
 						children: [
 							{
-								title: "sys.nav.user.profile",
+								title: "个人资料",
 								path: "/management/user/profile",
 							},
 							{
-								title: "sys.nav.user.account",
+								title: "账号",
 								path: "/management/user/account",
 							},
 						],
 					},
 					{
-						title: "sys.nav.system.index",
+						title: "系统",
 						path: "/management/system",
 						children: [
 							{
-								title: "sys.nav.system.permission",
+								title: "权限",
 								path: "/management/system/permission",
 							},
 							{
-								title: "sys.nav.system.role",
+								title: "角色",
 								path: "/management/system/role",
 							},
 							{
-								title: "sys.nav.system.user",
+								title: "用户管理",
 								path: "/management/system/user",
 							},
 						],
@@ -63,32 +63,32 @@ export const frontendNavData: NavProps["data"] = [
 			},
 			// menulevel
 			{
-				title: "sys.nav.menulevel.index",
+				title: "菜单层级",
 				path: "/menu_level",
 				icon: <Icon icon="local:ic-menulevel" size="24" />,
 				children: [
 					{
-						title: "sys.nav.menulevel.1a",
+						title: "菜单层级 1a",
 						path: "/menu_level/1a",
 					},
 					{
-						title: "sys.nav.menulevel.1b.index",
+						title: "菜单层级 1b",
 						path: "/menu_level/1b",
 						children: [
 							{
-								title: "sys.nav.menulevel.1b.2a",
+								title: "菜单层级 1b-2a",
 								path: "/menu_level/1b/2a",
 							},
 							{
-								title: "sys.nav.menulevel.1b.2b.index",
+								title: "菜单层级 1b-2b",
 								path: "/menu_level/1b/2b",
 								children: [
 									{
-										title: "sys.nav.menulevel.1b.2b.3a",
+										title: "菜单层级 1b-2b-3a",
 										path: "/menu_level/1b/2b/3a",
 									},
 									{
-										title: "sys.nav.menulevel.1b.2b.3b",
+										title: "菜单层级 1b-2b-3b",
 										path: "/menu_level/1b/2b/3b",
 									},
 								],
@@ -99,20 +99,20 @@ export const frontendNavData: NavProps["data"] = [
 			},
 			// errors
 			{
-				title: "sys.nav.error.index",
+				title: "错误页面",
 				path: "/error",
 				icon: <Icon icon="bxs:error-alt" size="24" />,
 				children: [
 					{
-						title: "sys.nav.error.403",
+						title: "403 禁止访问",
 						path: "/error/403",
 					},
 					{
-						title: "sys.nav.error.404",
+						title: "404 页面不存在",
 						path: "/error/404",
 					},
 					{
-						title: "sys.nav.error.500",
+						title: "500 服务器错误",
 						path: "/error/500",
 					},
 				],
@@ -120,53 +120,53 @@ export const frontendNavData: NavProps["data"] = [
 		],
 	},
 	{
-		name: "sys.nav.ui",
+		name: "UI",
 		items: [
 			// components
 			{
-				title: "sys.nav.components",
+				title: "组件",
 				path: "/components",
 				icon: <Icon icon="solar:widget-5-bold-duotone" size="24" />,
-				caption: "sys.nav.custom_ui_components",
+				caption: "自定义 UI 组件",
 				children: [
 					{
-						title: "sys.nav.icon",
+						title: "图标",
 						path: "/components/icon",
 					},
 					{
-						title: "sys.nav.animate",
+						title: "动画",
 						path: "/components/animate",
 					},
 					{
-						title: "sys.nav.scroll",
+						title: "滚动",
 						path: "/components/scroll",
 					},
 					{
-						title: "sys.nav.upload",
+						title: "上传",
 						path: "/components/upload",
 					},
 					{
-						title: "sys.nav.chart",
+						title: "图表",
 						path: "/components/chart",
 					},
 					{
-						title: "sys.nav.toast",
+						title: "提示",
 						path: "/components/toast",
 					},
 				],
 			},
 			// functions
 			{
-				title: "sys.nav.functions",
+				title: "功能",
 				path: "/functions",
 				icon: <Icon icon="solar:plain-2-bold-duotone" size="24" />,
 				children: [
 					{
-						title: "sys.nav.clipboard",
+						title: "剪贴板",
 						path: "/functions/clipboard",
 					},
 					{
-						title: "sys.nav.token_expired",
+						title: "令牌过期",
 						path: "/functions/token_expired",
 					},
 				],
@@ -174,39 +174,39 @@ export const frontendNavData: NavProps["data"] = [
 		],
 	},
 	{
-		name: "sys.nav.others",
+		name: "其他",
 		items: [
 			{
-				title: "sys.nav.permission",
+				title: "权限",
 				path: "/permission",
 				icon: <Icon icon="mingcute:safe-lock-fill" size="24" />,
 			},
 			{
-				title: "sys.nav.permission.page_test",
+				title: "权限页面测试",
 				path: "/permission/page-test",
 				icon: <Icon icon="mingcute:safe-lock-fill" size="24" />,
 				auth: ["permission:read"],
 				hidden: true,
 			},
 			{
-				title: "sys.nav.calendar",
+				title: "日历",
 				path: "/calendar",
 				icon: <Icon icon="solar:calendar-bold-duotone" size="24" />,
 				info: <Badge variant="warning">+12</Badge>,
 			},
 			{
-				title: "sys.nav.kanban",
+				title: "看板",
 				path: "/kanban",
 				icon: <Icon icon="solar:clipboard-bold-duotone" size="24" />,
 			},
 			{
-				title: "sys.nav.disabled",
+				title: "禁用项",
 				path: "/disabled",
 				icon: <Icon icon="local:ic-disabled" size="24" />,
 				disabled: true,
 			},
 			{
-				title: "sys.nav.label",
+				title: "标签",
 				path: "#label",
 				icon: <Icon icon="local:ic-label" size="24" />,
 				info: (
@@ -217,22 +217,22 @@ export const frontendNavData: NavProps["data"] = [
 				),
 			},
 			{
-				title: "sys.nav.link",
+				title: "链接",
 				path: "/link",
 				icon: <Icon icon="local:ic-external" size="24" />,
 				children: [
 					{
-						title: "sys.nav.external_link",
+						title: "外部链接",
 						path: "/link/external-link",
 					},
 					{
-						title: "sys.nav.iframe",
+						title: "iframe",
 						path: "/link/iframe",
 					},
 				],
 			},
 			{
-				title: "sys.nav.blank",
+				title: "空白页",
 				path: "/blank",
 				icon: <Icon icon="local:ic-blank" size="24" />,
 			},
