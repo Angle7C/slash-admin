@@ -28,34 +28,20 @@ export const frontendNavData: NavProps["data"] = [
 				icon: <Icon icon="local:ic-management" size="24" />,
 				children: [
 					{
-						title: "用户",
-						path: "/management/user",
-						children: [
-							{
-								title: "个人资料",
-								path: "/management/user/profile",
-							},
-							{
-								title: "账号",
-								path: "/management/user/account",
-							},
-						],
-					},
-					{
 						title: "系统",
 						path: "/management/system",
 						children: [
 							{
-								title: "权限",
-								path: "/management/system/permission",
+								title: "用户",
+								path: "/management/system/user",
 							},
 							{
 								title: "角色",
 								path: "/management/system/role",
 							},
 							{
-								title: "用户管理",
-								path: "/management/system/user",
+								title: "部门",
+								path: "/management/system/dept",
 							},
 						],
 					},

@@ -5,10 +5,10 @@ import { ResultStatus } from "@/types/enum";
 import { convertFlatToTree } from "@/utils/tree";
 import { DB_MENU, DB_PERMISSION, DB_ROLE, DB_ROLE_PERMISSION, DB_USER, DB_USER_ROLE } from "../assets_backup";
 
-const signIn = http.post(`/api${UserApi.SignIn}`, async ({ request }) => {
-	const { username, password } = (await request.json()) as Record<string, string>;
+const signIn = http.post(`/api${UserApi.Login}`, async ({ request }) => {
+	const { code, password } = (await request.json()) as Record<string, string>;
 
-	const user = DB_USER.find((item) => item.username === username);
+	const user = DB_USER.find((item) => item.username === code);
 
 	if (!user || user.password !== password) {
 		return HttpResponse.json({

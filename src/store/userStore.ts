@@ -52,23 +52,21 @@ export const useUserRoles = () => useUserStore((state) => state.userInfo.roles |
 export const useUserActions = () => useUserStore((state) => state.actions);
 
 export const useSignIn = () => {
-	const { setUserToken, setUserInfo } = useUserActions();
+	const { setUserToken } = useUserActions();
 
 	const signInMutation = useMutation({
-		mutationFn: userService.signin,
+		mutationFn: userService.login,
 	});
 
 	const signIn = async (data: SignInReq) => {
 		try {
 			const res = await signInMutation.mutateAsync(data);
-			const { user, accessToken, refreshToken } = res;
+			const { accessToken, refreshToken } = res;
 			setUserToken({ accessToken, refreshToken });
-			setUserInfo(user);
-		} catch (err) {
+		} catch (err: any) {
 			toast.error(err.message, {
 				position: "top-center",
 			});
-			throw err;
 		}
 	};
 

@@ -5,7 +5,7 @@ export enum BasicStatus {
 
 export enum ResultStatus {
 	SUCCESS = 200,
-	ERROR = 500,
+	ERROR = 400,
 	AUTH_ERROR = 401,
 }
 

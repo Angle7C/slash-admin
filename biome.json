@@ -11,7 +11,7 @@
 		"includes": ["**", "!**/public", "!**/.vscode", "!**/src/ui"]
 	},
 	"formatter": {
-		"enabled": true,
+		"enabled": false,
 		"lineWidth": 120,
 		"indentStyle": "tab"
 	},

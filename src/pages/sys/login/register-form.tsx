@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import userService from "@/api/services/userService";
+
 import { Button } from "@/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/ui/form";
 import { Input } from "@/ui/input";
@@ -12,7 +12,7 @@ function RegisterForm() {
 	const { loginState, backToLogin } = useLoginStateContext();
 
 	const signUpMutation = useMutation({
-		mutationFn: userService.signup,
+		// mutationFn: userService.signup,
 	});
 
 	const form = useForm({

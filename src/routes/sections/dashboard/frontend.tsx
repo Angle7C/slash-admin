@@ -29,25 +29,19 @@ export function getFrontendDashboardRoutes(): RouteObject[] {
 		{
 			path: "management",
 			children: [
-				{ index: true, element: <Navigate to="user" replace /> },
+				{ index: true, element: <Navigate to="system/permission" replace /> },
 				{
-					path: "user",
-					children: [
-						{ index: true, element: <Navigate to="profile" replace /> },
-						{ path: "profile", element: Component("/pages/management/user/profile") },
-						{ path: "account", element: Component("/pages/management/user/account") },
-					],
-				},
-				{
-					path: "system",
-					children: [
-						{ index: true, element: <Navigate to="permission" replace /> },
-						{ path: "permission", element: Component("/pages/management/system/permission") },
-						{ path: "role", element: Component("/pages/management/system/role") },
-						{ path: "user", element: Component("/pages/management/system/user") },
-						{ path: "user/:id", element: Component("/pages/management/system/user/detail") },
-					],
-				},
+			path: "system",
+			children: [
+				{ index: true, element: <Navigate to="permission" replace /> },
+				{ path: "permission", element: Component("/pages/management/system/permission") },
+			{ path: "role", element: Component("/pages/management/system/role") },
+			{ path: "user", element: Component("/pages/management/system/user") },
+			{ path: "user/edit", element: Component("/pages/management/system/user/edit") },
+			{ path: "dept", element: Component("/pages/management/system/dept") },
+			{ path: "dept/edit", element: Component("/pages/management/system/dept/edit") },
+			],
+		},
 			],
 		},
 		{

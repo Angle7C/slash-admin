@@ -1,9 +1,9 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios";
-import { toast } from "sonner";
 import type { Result } from "#/api";
 import { ResultStatus } from "#/enum";
 import { GLOBAL_CONFIG } from "@/global-config";
 import userStore from "@/store/userStore";
+import { toast } from "sonner";
 
 const axiosInstance = axios.create({
 	baseURL: GLOBAL_CONFIG.apiBaseUrl,
@@ -21,8 +21,8 @@ axiosInstance.interceptors.request.use(
 );
 
 axiosInstance.interceptors.response.use((res: AxiosResponse<Result<any>>) => {
-	if (!res.data) throw new Error("API request failed");
 	const { code, data, message } = res.data;
+	console.log(res.data);
 	if (code === ResultStatus.SUCCESS) {
 		return data;
 	}
@@ -30,9 +30,9 @@ axiosInstance.interceptors.response.use((res: AxiosResponse<Result<any>>) => {
 		userStore.getState().actions.clearUserInfoAndToken();
 		return Promise.reject(message || "请重新登录");
 	}
-	toast.error(message || "请求失败", { position: "top-center" });
+	toast.error(message || "请求失败");
 	return Promise.reject(message || "请求失败");
-});
+}, (error) => Promise.reject(error));
 
 class APIClient {
 	get<T = unknown>(config: AxiosRequestConfig): Promise<T> {
